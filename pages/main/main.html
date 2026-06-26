@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FishingCLUB</title>
+    <link rel="stylesheet" href="./main.css" />
+    <!-- Основные стили -->
+    <link rel="stylesheet" href="./elements/carousel/carousel.css" />
+    <!-- Основные стили (карусель с фото) -->
+    <link rel="stylesheet" href="./elements/modal/modal.css" />
+    <!-- Подключение CSS для модального окна с формой обратной связи -->
+    <link rel="stylesheet" href="../../game/fishingGameModal.css" />
+    <!-- Подключение CSS для модального окна с игрой в онлайн-рыбалку -->
+    <link
+      rel="shortcut icon"
+      href=".././img/icon_fishing.png"
+      type="image/x-icon"
+    />
+  </head>
+
+  <body>
+    <div class="first-screen">
+      <section class="hero">
+        <img src="../img/sem'ja.jpg" alt="семья_на_рыбалке" />
+      </section>
+
+      <header>
+        <div class="header_main">
+          <div class="left">Загородный комплекс</div>
+          <div class="logo">
+            <img src="../img/logo.png" alt="logo" />
+          </div>
+          <div class="right">
+            <span>д. Вишневка</span>
+            <button class="geo" onclick="scrollToMap()">
+              <!-- Перенаправление к карте проезда в конце сайта -->
+              <img src="../img/geo_metka.png" alt="geo" />
+            </button>
+          </div>
+        </div>
+
+        <div class="header_text_hook">Поймай свой отдых!</div>
+      </header>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav id="mainNav">
+        <button
+          class="active"
+          onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+        >
+          Главная
+        </button>
+        <!-- Перенаправление в начало сайта -->
+        <button onclick="scrollToServices()">Наши услуги</button>
+        <!-- Перенаправление к разделу наши услуги -->
+        <button onclick="showFishingGameModal()">Рыбалка</button>
+        <!-- Кнопка для вызова модального окна с игрой в онлайн-рыбалку -->
+        <button onclick="scrollToActivities()">Галерея событий</button>
+        <!-- Перенаправление к разделу событий -->
+        <button onclick="scrollToContact()">Контакты</button>
+        <!-- Перенаправление к контактной информации в конце сайта -->
+      </nav>
+    </div>
+
+    <main class="content">
+      <section class="booking_button">
+        <img src="../img/rubka_1.png" alt="рыбка" />
+        <button class="reserve">Связаться с нами</button>
+        <!-- Кнопка для вызова модального окна с формой обратной связи -->
+        <img src="../img/rubka_2.png" alt="рыбка" />
+      </section>
+
+      <div class="services" id="services">
+        <h2 class="section-title">Наши услуги</h2>
+        <section class="section-row">
+          <img src="../img/foto_rubalka.jpg" alt="рыбалка" />
+          <div class="text">
+            <h3>Рыбалка</h3>
+            <ul>
+              <li>Классическая и спортивная</li>
+              <li>
+                Чистый пруд, зарыбленный: карпом, форелью, амуром,
+                толстолобиком, щукой и осетром.
+              </li>
+              <li>Ловля рыбы разрешена удочками всех видов и спиннингом.</li>
+            </ul>
+          </div>
+          <div class="hook">
+            <img src="../img/kruchok_1.png" alt="крючок" />
+          </div>
+        </section>
+
+        <section class="section-row">
+          <img src="../img/foto_prokat.jpg" alt="снасти_прокат" />
+          <div class="text">
+            <h3>Прокат снастей</h3>
+            <p>
+              Лучше взять побольше друзей и поменьше вещей, всё, что нужно для
+              рыбалки у нас есть:
+            </p>
+            <ul>
+              <li>Удочка, Фидер, Спиннинг</li>
+              <li>Подсачек, садок</li>
+              <li>Наживка, прикормки и многое другое</li>
+            </ul>
+          </div>
+          <div class="hook">
+            <img src="../img/kruchok_2.png" alt="крючок" />
+          </div>
+        </section>
+
+        <section class="section-row">
+          <img src="../img/ylov_gotov.jpg" alt="улов_на_мангале" />
+          <div class="text">
+            <h3>Улов готовь</h3>
+            <p>
+              Совместное приготовление улова на открытой кухне надолго останется
+              в памяти у всех.
+            </p>
+          </div>
+          <div class="hook">
+            <img src="../img/kruchok_1.png" alt="крючок" />
+          </div>
+        </section>
+
+        <h2 class="center-title">Для комфортного отдыха всей семьи</h2>
+
+        <section class="family-comfort">
+          <div class="item">
+            <img src="../img/domiki_besedki.jpg" alt="домики_и_беседки" />
+            <div>Оборудованные<br />домики и беседки</div>
+          </div>
+          <div class="item">
+            <img src="../img/banya.jpg" alt="баня" />
+            <div>Баня на дровах</div>
+          </div>
+          <div class="item">
+            <img src="../img/detskaya_poschadka.jpg" alt="детская_площадка" />
+            <div>Детские площадки<br />с батутом и горками</div>
+          </div>
+        </section>
+      </div>
+
+      <div class="activities" id="activities">
+        <h2 class="section-title">Галерея событий</h2>
+
+        <h2 class="center-title">Мероприятия</h2>
+
+        <section class="events">
+          <div class="event">
+            <img src="../img/fishing_presents.jpg" alt="рыбалка_подарки" />
+            <h4>Любовь к рыбалке дарит подарки</h4>
+          </div>
+          <div class="event revers">
+            <h4>Интерактивная обучающая рыбалка для наших маленьких гостей</h4>
+            <p>
+              Каждую субботу с 12:00 до 15:00 приглашаем наших юных рыбаков на
+              увлекательно-занимательную рыбалку.<br />Скучать вам не
+              придется!<br />Улов для всех найдется!
+            </p>
+            <img src="../img/fishing_lessons.jpg" alt="обучающая_рыбалка" />
+          </div>
+          <div class="event">
+            <img src="../img/master_classes.jpg" alt="мастер_класс" />
+            <h4>Спортивный мастер-класс по ловле форели</h4>
+          </div>
+        </section>
+
+        <h2 class="center-title">Наши рыбаки</h2>
+
+        <section class="fishermen">
+          <button class="arrow-btn left-arrow" onclick="moveCarousel(-1)">
+            <img src="../img/kruchok_strelka_left.png" alt="предыдущее фото" />
+          </button>
+          <div class="carousel-container">
+            <div class="photos">
+              <img src="../img/rubaki_1.jpg" alt="рыбак_1" />
+              <img src="../img/rubaki_2.jpg" alt="рыбак_2" />
+              <img src="../img/rubaki_3.jpg" alt="рыбак_3" />
+              <img src="../img/rubaki_4.jpg" alt="рыбак_4" />
+              <img src="../img/rubaki_5.jpg" alt="рыбак_5" />
+              <img src="../img/rubaki_6.jpg" alt="рыбак_6" />
+              <img src="../img/rubaki_7.jpg" alt="рыбак_7" />
+              <img src="../img/rubaki_8.jpg" alt="рыбак_8" />
+              <img src="../img/rubaki_9.jpg" alt="рыбак_9" />
+              <img src="../img/rubaki_10.jpg" alt="рыбак_10" />
+              <img src="../img/rubaki_11.jpg" alt="рыбак_11" />
+              <img src="../img/rubaki_12.jpg" alt="рыбак_12" />
+              <img src="../img/rubaki_13.jpg" alt="рыбак_13" />
+              <img src="../img/rubaki_14.jpg" alt="рыбак_14" />
+              <img src="../img/rubaki_15.jpg" alt="рыбак_15" />
+              <img src="../img/rubaki_16.jpg" alt="рыбак_16" />
+              <img src="../img/rubaki_17.jpg" alt="рыбак_17" />
+              <img src="../img/rubaki_18.jpg" alt="рыбак_18" />
+              <img src="../img/rubaki_19.jpg" alt="рыбак_19" />
+              <img src="../img/rubaki_20.jpg" alt="рыбак_20" />
+              <img src="../img/rubaki_21.jpg" alt="рыбак_21" />
+            </div>
+          </div>
+          <button class="arrow-btn right-arrow" onclick="moveCarousel(1)">
+            <img src="../img/kruchok_strelka_right.png" alt="следующее фото" />
+          </button>
+
+          <!-- индикаторы текущего положения -->
+          <div class="carousel-indicators">
+            <!-- Индикаторы добавлены через carousel.js -->
+          </div>
+        </section>
+      </div>
+
+      <section class="booking_button">
+        <img src="../img/rubka_1.png" alt="рыбка" />
+        <button class="reserve">Связаться с нами</button>
+        <!-- Кнопка для вызова модального окна с формой обратной связи -->
+        <img src="../img/rubka_2.png" alt="рыбка" />
+      </section>
+
+      <section class="contacts">
+        <div class="contact">
+          <div class="info" id="contact">
+            <h2>Контакты</h2>
+            <p><strong>Загородный комплекс «FishingCLUB»</strong></p>
+            <p>д. Вишневка<br />Папернянский с/т</p>
+            <br />
+            <p>вторник - пятница<br />06:00 - 22:00</p>
+            <p>суббота - воскресенье<br />06:00 - 24:00</p>
+            <div class="tel">
+              <img src="../img/tel.png" alt="phone" />
+              <div class="numbers">
+                <p>+375256308178</p>
+                <p>+375255012398</p>
+              </div>
+            </div>
+            <div class="email">
+              <img src="../img/mail.png" alt="email" />
+              <p>lena.stahvskaja@gmail.com</p>
+            </div>
+
+            <div class="icons" aria-label="Социальные сети">
+              <img src="../img/insta.png" alt="insta" />
+              <img src="../img/vk.png" alt="vk" />
+              <img src="../img/tiktok.png" alt="tik-tok" />
+              <img src="../img/telega.png" alt="telega" />
+            </div>
+          </div>
+
+          <div class="map" id="map">
+            <!-- указать код карты (iframe или div для JavaScript API) -->
+            <iframe
+              src="https://yandex.ru/map-widget/v1/?ll=27.561481%2C53.902496&z=12"
+              width="100%"
+              height="100%"
+              frameborder="0"
+              allowfullscreen="true"
+            >
+            </iframe>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© Elena Korniyuk, 2025</p>
+    </footer>
+
+    <!-- Модальное окно с формой обратной связи -->
+    <div id="feedbackModal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <h2>Обратная связь</h2>
+
+        <!-- Форма -->
+        <form id="feedbackForm" class="feedback-form">
+          <div class="form-group">
+            <label for="name">Имя пользователя:</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Введите ваше Имя"
+              required
+            />
+            <span class="error-message" id="name-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email:</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="example@mail.com"
+              required
+            />
+            <span class="error-message" id="email-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Номер телефона:</label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              placeholder="+375 (XX) XXX-XX-XX"
+              required
+            />
+            <span class="error-message" id="phone-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Сообщение:</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              placeholder="Введите текст вашего сообщения"
+              required
+            ></textarea>
+            <span class="error-message" id="message-error"></span>
+          </div>
+
+          <div class="form-buttons">
+            <button type="button" id="clearFormBtn" class="clear-btn">
+              Очистить форму
+            </button>
+            <button type="submit" id="submitBtn" class="submit-btn" disabled>
+              Отправить
+            </button>
+          </div>
+        </form>
+
+        <!-- Блок с результатом отправки -->
+        <div id="successMessage" class="success-message" style="display: none">
+          <p>Спасибо! Ваше сообщение отправлено.</p>
+          <div id="submittedData"></div>
+          <button id="resetFormBtn" class="reset-btn">Заполнить еще раз</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Модальное окно для игры в онлайн-рыбалку -->
+    <div id="fishingGameModal" class="fishingGameModal">
+      <div class="fishingGameModal-content">
+        <span class="close-btn">&times;</span>
+        <h3>
+          Благодарим Вас за выбор отдыха с нами!<br />
+          На данный момент эта страница находится<br />на стадии разработки..
+        </h3>
+        <p>
+          Чтобы сейчас не скучать,<br />предлагаем Вам на нашей онлайн-рыбалке
+          побывать!
+        </p>
+        <div class="fishingGameModal-buttons">
+          <button class="play-btn">Играть</button>
+          <button class="cancel-btn">Отмена</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Подключение скрипта для формы обратной связи, вынесенного в отдельный файл modal.js -->
+    <script src="./elements/modal/modal.js" defer></script>
+
+    <!-- Подключение скрипта для кнопок перенаправления, вынесенного в отдельный файл redirection.js -->
+    <script src="./main.js" defer></script>
+
+    <!-- Подключение скрипта для игры в онлайн-рыбалку, вынесенного в отдельный файл fishingGameModal.js -->
+    <script src="../../game/FishingGameModal.js" defer></script>
+
+    <script src="./elements/carousel/carousel.js" defer></script>
+    <!-- 192.168.31.113-->
+  </body>
+</html>

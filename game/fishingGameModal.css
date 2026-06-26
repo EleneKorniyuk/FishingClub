@@ -1,0 +1,99 @@
+/* Стили модального окна для игры в рыбалку */
+
+#fishingGameModal {
+  display: none; /* По умолчанию скрыто */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7); /* Полупрозрачный черный фон */
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Стили контента модального окна */
+#fishingGameModal .fishingGameModal-content {
+  background-color: white;
+  text-align: center;
+  max-width: 500px;
+  width: 90%;
+  padding: 30px;
+  border-radius: 25px;
+  position: relative;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Стили кнопки закрытия */
+#fishingGameModal .close-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-size: 24px;
+  cursor: pointer;
+  color: #aaa;
+}
+
+#fishingGameModal .close-btn:hover {
+  color: black;
+}
+
+/* Стили для кнопок */
+.fishingGameModal-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.fishingGameModal-buttons button {
+  padding: 10px 30px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.3s;
+}
+
+.fishingGameModal-buttons .play-btn {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.fishingGameModal-buttons .cancel-btn {
+  background-color: #f44336;
+  color: white;
+}
+
+.fishingGameModal-buttons button:hover {
+  opacity: 0.9;
+  transform: scale(1.05);
+}
+
+
+/* Адаптив для экранов 480px и меньше */
+@media (max-width: 650px) {
+  #fishingGameModal .fishingGameModal-content {
+  padding: 20px 15px;
+  border-radius: 15px;
+  width: 85%;
+  margin: 0 10px;
+  }
+
+  #fishingGameModal .close-btn {
+  top: 10px;
+  right: 10px;
+  font-size: 20px;
+  }
+
+  .fishingGameModal-buttons button {
+  padding: 12px 20px;
+  font-size: 18px;
+  border-radius: 8px;
+  }
+
+  .fishingGameModal-buttons button:hover {
+  transform: scale(1.02);
+  }
+}

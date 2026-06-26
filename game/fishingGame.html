@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Поймай рыбку</title>
+    <link rel="stylesheet" href="./fishingGame.css">
+    <link rel="shortcut icon" href="./img/icon_fishing.png" type="image/x-icon">
+</head>
+
+<body>
+
+    <canvas id="gameCanvas"></canvas>
+    <div id="score">Рыбок: 0</div>
+    <div id="message"></div>
+    <!-- Звук кнопка -->
+    <div id="soundButton">🔊</div>
+    <!-- элементы для управления громкостью -->
+    <div id="volumeControl">
+        <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="0.5" style="width: 100px;">
+    </div>
+    <!-- Выход из игры (внутри игры) кнопка -->
+    <div id="exitGameButton" title="Выход из игры">🚪</div>
+
+    <!-- Аудио элементы -->
+    <audio id="bgMusic" loop>
+        <!-- Фоновая музыка -->
+        <source src="./sound_fishing_game/fon.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="catchSound">
+        <!-- Звук при ловле рыбы -->
+        <source src="./sound_fishing_game/fish.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="catSound">
+        <!-- Звук кота -->
+        <source src="./sound_fishing_game/cat.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="winSound">
+        <source src="./sound_fishing_game/game_win.mp3" type="audio/mpeg">
+    </audio>
+    
+
+    <!-- Модальное окно с правилами -->
+    <div id="rulesModal" class="rules-modal">
+        <div class="rules-modal-content">
+            <h2>Правила игры "Поймай рыбку"</h2>
+            <div class="rules-modal-rules">
+                <p>1. Кликните по рыбке, чтобы поймать её.</p>
+                <p>2. Кликните по ведру, чтобы поместить пойманную рыбку в ведро.</p>
+                <p>3. Осторожно! Кот может украсть вашу рыбку из ведра.</p>
+                <p>4. С каждой пойманной рыбкой кот становится быстрее.</p>
+                <p>3. Соберите 5 рыбок в ведре, чтобы победить.</p>
+            </div>
+            <button id="startGameBtn">Начать игру</button>
+            <button id="exitGameBtn">Выход</button>
+        </div>
+    </div>
+
+
+    <!-- Подключение игрового скрипта, вынесенного в отдельный файл fishingGame.js -->
+    <script src="./fishingGame.js" defer></script>
+
+</body>
+</html>

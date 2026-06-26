@@ -1,0 +1,68 @@
+/* Стили предзагрузчика */
+
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-image: url('./img_preloader/fon.jpg');
+    background-size: cover;
+    background-position: 0 0;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+#runner {
+    width: 253px;
+    height: auto;
+    position: absolute;
+    left: -961px; /* 253px * 3.8 ≈ 961px */
+    bottom: 30%;
+    /* transition: left 0.1s linear; */
+    transform: scale(3.8);
+    transform-origin: bottom left;
+    image-rendering: crisp-edges; /* Для четкости при масштабировании */
+}
+
+
+/* Адаптив для планшетов (768px и меньше) */
+@media (max-width: 768px) {
+    #runner {
+        transform: scale(2.5);
+        left: -632px; /* 253px * 2.5 ≈ 632px */
+    }
+    
+    body {
+        background-position: -100px 0;
+    }
+}
+
+/* Адаптив для мобильных (480px и меньше) */
+@media (max-width: 480px) {
+    #runner {
+        transform: scale(1.8);
+        left: -455px; /* 253px * 1.8 ≈ 455px */
+        bottom: 25%;
+    }
+    
+    body {
+        background-position: -200px 0;
+    }
+}
+
+/* Адаптив для очень маленьких экранов (320px и меньше) */
+@media (max-width: 320px) {
+    #runner {
+        transform: scale(1.2);
+        left: -304px; /* 253px * 1.2 ≈ 304px */
+        bottom: 20%;
+    }
+    
+    body {
+        background-position: -250px 0;
+    }
+}

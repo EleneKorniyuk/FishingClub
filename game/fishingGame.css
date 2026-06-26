@@ -1,0 +1,205 @@
+/* Стили для игры в рыбалку */
+
+body {
+    margin: 0;
+    overflow: hidden;
+    background-color: #87CEEB;
+    font-family: Arial, sans-serif;
+}
+
+#gameCanvas {
+    display: block;
+    background-color: #87CEEB;
+}
+
+#score {
+    position: absolute;
+    top: 20px;
+    left: 10px;
+    font-size: 24px;
+    color: white;
+    text-shadow: 1px 1px 2px black;
+}
+
+/* Звук */
+#soundButton {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 28px; /* Увеличенный размер */
+    color: white;
+    text-shadow: 1px 1px 2px black;
+    cursor: pointer;
+    user-select: none;
+    z-index: 100;
+    transition: transform 0.2s;
+    padding: 10px; /* для лучшего вида */
+    background-color: rgba(0, 0, 0, 0.15); /* для лучшей видимости */
+    border-radius: 50%; /* Круглая кнопка */
+}
+
+#soundButton:hover {
+    transform: scale(1.1);
+    background-color: rgba(0, 0, 0, 0.25); /* Эффект при наведении */
+    transform-origin: center;
+}
+
+#volumeControl {
+    position: absolute;
+    top:26px;
+    right: 75px;
+    background-color: rgba(0, 0, 0, 0.1);
+    padding: 8px;
+    border-radius: 10px;
+    display: flex; /* Для лучшего выравнивания */
+    align-items: center;
+    gap: 5px;
+    transition: all 0.3s ease;
+}
+
+#volumeSlider {
+    width: 100px;
+    margin: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* Выход из игры внутри игры */
+#exitGameButton {
+    position: absolute;
+    bottom: 5px;
+    left: 10px;
+    font-size: 32px;
+    color: white;
+    text-shadow: 1px 1px 2px black;
+    cursor: pointer;
+    user-select: none;
+    z-index: 100;
+    transition: all 0.3s ease;
+    padding: 5px;
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.8;
+}
+
+#exitGameButton:hover {
+    transform: scale(1.1);
+    background-color: rgba(0, 0, 0, 0.5);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    opacity: 1;
+}
+
+/* Сообщение в случае победы в игре */
+#message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 36px;
+    color: white;
+    text-shadow: 2px 2px 4px black;
+    display: none;
+}
+
+#restartButton, #exitButton {
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 18px;
+    color: white;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+#restartButton {
+    background-color: #4CAF50;
+    transition: all 0.3s ease; 
+}
+
+#restartButton:hover {
+    background-color: #15c420;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5); /* свечение кнопки */
+    transform: scale(1.05);
+}
+
+#exitButton {
+    background-color: #e95046;
+    transition: all 0.3s ease; 
+}
+
+#exitButton:hover {
+    background-color: #d32f2f;
+    transform: scale(1.05);
+}
+
+/* Стили для модального окна с правилами игры */
+.rules-modal {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.7);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.rules-modal-content {
+    background-color: #8ecae2;
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 600px;
+    text-align: center;
+    color: white;
+    position: relative;
+}
+
+.rules-modal h2 {
+    margin-top: 0;
+    text-shadow: 1px 1px 2px black;
+}
+
+.rules-modal-rules {
+    text-align: left;
+    margin-bottom: 20px;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+#startGameBtn {
+    padding: 10px 25px;
+    font-size: 18px;
+    background-color: #4CAF50; 
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease; 
+}
+
+#startGameBtn:hover {
+    background-color: #15c420;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5); /* Добавляем свечение */
+    transform: scale(1.05);
+}
+
+#exitGameBtn {
+    padding: 10px 25px;
+    font-size: 18px;
+    background-color: #e95046; 
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-left: 10px;
+}
+
+#exitGameBtn:hover {
+    background-color: #d32f2f;
+    transform: scale(1.05);
+}
